@@ -136,12 +136,12 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   const revealItems = document.querySelectorAll(
-    ".hero-text, .search-box, .app-card, .feature, .step, .faq-item, .notice-content, .footer-column, .brand"
+    ".hero-text, .app-card, .feature, .step, .faq-item, .notice-content, .footer-column"
   );
 
   revealItems.forEach((item, index) => {
     item.classList.add("reveal");
-    item.style.transitionDelay = `${index * 70}ms`;
+    item.style.setProperty("--reveal-delay", `${Math.min(index % 4, 3) * 70}ms`);
   });
 
   if ("IntersectionObserver" in window) {

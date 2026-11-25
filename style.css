@@ -70,11 +70,7 @@ a:focus-visible {
 a {
   color: inherit;
   text-decoration: none;
-  transition: color .2s ease, transform .2s ease, box-shadow .2s ease, opacity .2s ease
-}
-
-a:hover {
-  transform: translateY(-2px);
+  transition: color .2s ease, opacity .2s ease
 }
 
 li {
@@ -83,35 +79,21 @@ li {
 
 .reveal {
   opacity: 0;
-  transform: translateY(28px) scale(.98);
-  transition: opacity .8s cubic-bezier(.2, .8, .2, 1), transform .8s cubic-bezier(.2, .8, .2, 1), box-shadow .35s ease;
+  transform: translateY(28px);
+  transition: opacity .55s cubic-bezier(.2, .8, .2, 1), transform .55s cubic-bezier(.2, .8, .2, 1), box-shadow .35s ease;
+  transition-delay: var(--reveal-delay, 0ms);
 }
 
 .reveal.visible {
   opacity: 1;
-  transform: translateY(0) scale(1);
+  transform: translateY(0);
 }
 
-@keyframes floatIn {
-  0% {
-    opacity: 0;
-    transform: translateY(20px) scale(.98);
-  }
-
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes glowPulse {
-  0%, 100% {
-    box-shadow: 0 0 0 rgba(123, 72, 255, 0);
-  }
-
-  50% {
-    box-shadow: 0 0 18px rgba(123, 72, 255, .22);
-  }
+.app-card.reveal.visible,
+.feature.reveal.visible,
+.step.reveal.visible,
+.notice-content.reveal.visible {
+  will-change: auto;
 }
 
 button:disabled {
@@ -299,7 +281,6 @@ button:disabled {
   color: #fff;
   font-weight: 700;
   box-shadow: 0 12px 24px rgba(11, 13, 15, .18);
-  animation: glowPulse 3s ease-in-out infinite;
   transition: transform .25s ease, box-shadow .25s ease, filter .25s ease
 }
 
@@ -318,8 +299,7 @@ button:disabled {
 .search-box {
   position: relative;
   max-width: 760px;
-  margin: auto;
-  animation: floatIn .75s ease both
+  margin: auto
 }
 
 .search-icon {
@@ -871,6 +851,17 @@ button:disabled {
 }
 
 @media(max-width:680px) {
+  .reveal {
+    transform: translateY(16px);
+  }
+
+  .app-card:hover,
+  .feature:hover,
+  .step:hover,
+  .notice-content:hover {
+    transform: translateY(-3px);
+  }
+
   .container {
     width: min(calc(100% - 28px), var(--container))
   }
