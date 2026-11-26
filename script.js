@@ -14,10 +14,33 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const mobileMenuButton = document.querySelector("#menu-btn");
   const mainNav = document.querySelector("#main-nav");
+  const screenshotButtons = document.querySelectorAll(".screenshot-trigger");
+  const lightbox = document.querySelector("#screenshot-lightbox");
+  const lightboxImage = document.querySelector("#lightbox-image");
+  const lightboxCounter = document.querySelector("#lightbox-counter");
+  const lightboxClose = document.querySelector(".lightbox-close");
+  const lightboxPrevious = document.querySelector(".lightbox-previous");
+  const lightboxNext = document.querySelector(".lightbox-next");
 
   let activeFilter = "all";
   let downloadTimeoutId = null;
   let lastFocusedElement = null;
+  let lastScreenshotTrigger = null;
+  let activeScreenshotIndex = -1;
+
+  function showScreenshot(index) {
+    if (!(lightboxImage instanceof HTMLImageElement) || screenshotButtons.length === 0) return;
+
+    activeScreenshotIndex = (index + screenshotButtons.length) % screenshotButtons.length;
+    const image = screenshotButtons[activeScreenshotIndex].querySelector("img");
+    if (!image) return;
+
+    lightboxImage.src = image.currentSrc || image.src;
+    lightboxImage.alt = image.alt;
+    if (lightboxCounter) {
+      lightboxCounter.textContent = `${activeScreenshotIndex + 1} of ${screenshotButtons.length}`;
+    }
+  }
 
   function filterApps() {
     const query = (searchInput?.value || "").trim().toLowerCase();
@@ -118,6 +141,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.addEventListener("keydown", event => {
     if (event.key === "Escape" && modal && !modal.hidden) closeModal();
+    if (event.key === "Escape" && lightbox instanceof HTMLDialogElement && lightbox.open) {
+      lightbox.close();
+    }
+    if (lightbox instanceof HTMLDialogElement && lightbox.open) {
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        showScreenshot(activeScreenshotIndex - 1);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        showScreenshot(activeScreenshotIndex + 1);
+      }
+    }
   });
 
   mobileMenuButton?.addEventListener("click", () => {
@@ -135,8 +170,45 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  screenshotButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      const image = button.querySelector("img");
+      if (!image || !(lightbox instanceof HTMLDialogElement) ||
+          !(lightboxImage instanceof HTMLImageElement)) return;
+
+      lastScreenshotTrigger = button;
+      activeScreenshotIndex = Array.from(screenshotButtons).indexOf(button);
+      showScreenshot(activeScreenshotIndex);
+      lightbox.showModal();
+      lightboxClose?.focus();
+    });
+  });
+
+  lightboxPrevious?.addEventListener("click", () => {
+    showScreenshot(activeScreenshotIndex - 1);
+  });
+
+  lightboxNext?.addEventListener("click", () => {
+    showScreenshot(activeScreenshotIndex + 1);
+  });
+
+  lightboxClose?.addEventListener("click", () => {
+    if (lightbox instanceof HTMLDialogElement) lightbox.close();
+  });
+
+  lightbox?.addEventListener("click", event => {
+    if (event.target === lightbox && lightbox instanceof HTMLDialogElement) {
+      lightbox.close();
+    }
+  });
+
+  lightbox?.addEventListener("close", () => {
+    lastScreenshotTrigger?.focus();
+    lastScreenshotTrigger = null;
+  });
+
   const revealItems = document.querySelectorAll(
-    ".hero-text, .app-card, .feature, .step, .faq-item, .notice-content, .footer-column"
+    ".hero-text, .app-card, .feature, .screenshot-card, .step, .faq-item, .notice-content, .footer-column"
   );
 
   revealItems.forEach((item, index) => {

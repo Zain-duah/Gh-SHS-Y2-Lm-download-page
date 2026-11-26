@@ -92,6 +92,7 @@ li {
 .app-card.reveal.visible,
 .feature.reveal.visible,
 .step.reveal.visible,
+.screenshot-card.reveal.visible,
 .notice-content.reveal.visible {
   will-change: auto;
 }
@@ -495,6 +496,42 @@ button:disabled {
   font-size: .78rem
 }
 
+.release-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--surface-soft)
+}
+
+.release-meta-item {
+  display: grid;
+  gap: 3px;
+  min-width: 0
+}
+
+.release-meta-item > span {
+  color: var(--text-secondary);
+  font-size: .72rem
+}
+
+.release-meta-item strong,
+.release-meta-item a {
+  font-size: .82rem;
+  font-weight: 700
+}
+
+.release-meta-item a {
+  width: fit-content;
+  color: var(--main)
+}
+
+.release-meta-item a:hover {
+  text-decoration: underline
+}
+
 .download-button {
   display: flex;
   align-items: center;
@@ -584,6 +621,145 @@ button:disabled {
   color: rgba(255, 255, 255, .8)
 }
 
+.screenshots-section {
+  padding: 100px 0;
+  background: var(--surface)
+}
+
+.screenshots-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  align-items: end
+}
+
+.screenshot-card {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-soft);
+  box-shadow: var(--shadow-md)
+}
+
+.screenshot-card img {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  transition: transform .35s ease
+}
+
+.screenshot-card figcaption {
+  display: grid;
+  gap: 4px;
+  padding: 16px 18px 18px
+}
+
+.screenshot-card figcaption strong {
+  font-size: .98rem
+}
+
+.screenshot-card figcaption span {
+  color: var(--text-secondary);
+  font-size: .88rem;
+  line-height: 1.5
+}
+
+.screenshot-trigger {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in
+}
+
+.screenshot-trigger:focus-visible {
+  outline-offset: -4px
+}
+
+.screenshot-card:hover img {
+  transform: scale(1.025)
+}
+
+.screenshot-lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 56px 24px 24px;
+  border: 0;
+  background: rgba(8, 10, 16, .92);
+  overflow: auto
+}
+
+.screenshot-lightbox[open] {
+  display: grid;
+  grid-template-columns: minmax(44px, 1fr) minmax(0, 900px) minmax(44px, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-items: center;
+  justify-items: center;
+  gap: 12px
+}
+
+.screenshot-lightbox::backdrop {
+  background: rgba(8, 10, 16, .92)
+}
+
+.lightbox-image {
+  grid-area: 1 / 2;
+  width: auto;
+  max-width: 100%;
+  max-height: calc(100vh - 140px);
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 16px 60px rgba(0, 0, 0, .35)
+}
+
+.lightbox-nav {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, .35);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .12);
+  color: #fff;
+  font-size: 2rem;
+  line-height: 1
+}
+
+.lightbox-previous {
+  grid-area: 1 / 1
+}
+
+.lightbox-next {
+  grid-area: 1 / 3
+}
+
+.lightbox-counter {
+  grid-area: 2 / 2;
+  color: #fff;
+  font-size: .9rem
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 16px;
+  right: 20px;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, .35);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .12);
+  color: #fff;
+  font-size: 1.8rem;
+  line-height: 1
+}
+
 .install-section {
   padding: 100px 0;
   background: url("./assets/bg.jpeg") no-repeat center/cover;
@@ -592,7 +768,7 @@ button:disabled {
 
 .steps {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 18px;
   margin-top: 35px
 }
@@ -620,6 +796,90 @@ button:disabled {
 .step p {
   margin-top: 8px;
   color: var(--text-secondary)
+}
+
+.install-permission-flow {
+  margin: 24px auto 0;
+  text-align: center
+}
+
+.install-permission-flow > p {
+  color: var(--text-secondary);
+  font-size: .9rem;
+  font-weight: 700
+}
+
+.install-permission-path {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 12px
+}
+
+.install-permission-path > span:not(.install-path-arrow) {
+  display: flex;
+  align-items: center;
+  padding: 9px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .86);
+  color: var(--text);
+  font-size: .84rem;
+  font-weight: 700
+}
+
+.install-path-arrow {
+  color: var(--main);
+  font-size: 1.15rem;
+  font-weight: 700
+}
+
+.install-safety-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  max-width: 900px;
+  margin: 28px auto 0;
+  padding: 22px 24px;
+  border: 1px solid rgba(123, 72, 255, .18);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, .88);
+  box-shadow: var(--shadow-sm)
+}
+
+.install-safety-icon {
+  display: grid;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--main);
+  color: #fff;
+  font-weight: 800
+}
+
+.install-safety-note h3 {
+  font-size: 1rem
+}
+
+.install-safety-note p {
+  margin-top: 5px;
+  color: var(--text-secondary);
+  font-size: .9rem
+}
+
+.install-safety-note a {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--main);
+  font-size: .9rem;
+  font-weight: 700
+}
+
+.install-safety-note a:hover {
+  text-decoration: underline
 }
 
 .faq-section {
@@ -704,24 +964,45 @@ button:disabled {
 }
 
 .footer-content {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(190px, .8fr) minmax(0, 2fr);
+  align-items: start;
   gap: 60px
 }
 
 .footer-links {
-  display: flex;
-  gap: 80px
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 36px
 }
 
 .footer-column {
   display: flex;
   flex-direction: column;
-  gap: 9px
+  gap: 9px;
+  min-width: 0
+}
+
+.footer-brand > p {
+  max-width: 260px;
+  margin-top: 8px;
+  color: rgba(255, 255, 255, .8)
+}
+
+.footer-brand-link {
+  display: inline-block;
+  margin-top: 16px;
+  color: #fff;
+  font-weight: 700
+}
+
+.footer-brand-link:hover {
+  color: var(--main)
 }
 
 .footer-column a {
-  color: #fff
+  color: #fff;
+  overflow-wrap: anywhere
 }
 
 .footer-column a:hover {
@@ -736,17 +1017,6 @@ button:disabled {
   border-top: 1px solid rgba(255, 255, 255, .25);
   color: rgba(255, 255, 255, .7);
   font-size: .75rem
-}
-
-.link-icons {
-  display: flex;
-  align-items: center;
-  gap: 18px
-}
-
-.link-icons img {
-  width: 22px;
-  height: 22px
 }
 
 .download-modal {
@@ -837,7 +1107,8 @@ button:disabled {
 @media(max-width:1000px) {
 
   .apps-grid,
-  .features-grid {
+  .features-grid,
+  .screenshots-grid {
     grid-template-columns: repeat(2, 1fr)
   }
 
@@ -846,7 +1117,8 @@ button:disabled {
   }
 
   .footer-content {
-    flex-direction: column
+    grid-template-columns: 1fr;
+    gap: 36px
   }
 }
 
@@ -908,9 +1180,37 @@ button:disabled {
 
   .apps-section,
   .features-section,
+  .screenshots-section,
   .install-section,
   .faq-section {
     padding: 75px 0
+  }
+
+  .screenshot-lightbox {
+    padding: 56px 10px 24px
+  }
+
+  .screenshot-lightbox[open] {
+    grid-template-columns: 40px minmax(0, 1fr) 40px;
+    gap: 6px
+  }
+
+  .install-permission-path {
+    flex-direction: column;
+    gap: 6px
+  }
+
+  .install-path-arrow {
+    transform: rotate(90deg)
+  }
+
+  .lightbox-nav {
+    width: 38px;
+    height: 38px
+  }
+
+  .lightbox-image {
+    max-height: calc(100vh - 130px)
   }
 
   .section-heading {
@@ -928,7 +1228,8 @@ button:disabled {
   }
 
   .footer-links {
-    gap: 45px
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 20px
   }
 
   .footer-bottom {
